@@ -206,7 +206,7 @@ button {
     border-radius: 12px;
 }
 
-.extra-patient-info {
+.lab-results {
     display: flex;
     align-items: center;
     padding: 10px;
