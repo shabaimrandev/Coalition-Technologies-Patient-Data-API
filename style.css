@@ -7,7 +7,7 @@ body {
     color: #072635;
 }
 
-/* HEADER SECTION */
+/* (1) HEADER SECTION */
 .header {
     display: flex;
     justify-content: space-between;
@@ -45,7 +45,6 @@ body {
     padding: 4px 8px;
 }
 
-/* DOCTOR PROFILE */
 .doctor-profile {
     display: flex;
     gap: 20px;
@@ -57,10 +56,19 @@ body {
     gap: 10px;
 }
 
-/* CHECK DONE */
+.doctor-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
+}
+
+.doctor-position {
+    font-size: 14px;
+    color: #707070;
+}
 
 
-/* CHECK LINE */
+/* (2) CONTENT SECTION */
 .content {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
@@ -86,39 +94,199 @@ body {
     padding: 10px;
 }
 
+.patients-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
+}
+
+.patients-info {
+    font-size: 14px;
+    color: #707070;
+}
+
+/* (2) DIAGNOSIS */
+.card-title {
+   font-weight: bold;
+   font-size: 20px;
+   color: #072635; 
+}
+
 .diagnosis-history {
     background-color: #FFFFFF;
     border-radius: 12px;
     padding: 10px;
 }
 
-.main-content-header { padding: 10px; }
+.diagnosis-history > :first-child { padding: 10px; }
 
-.main-content-body {
+.blood-pressure-section {
+    background-color: #F4F0FE;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 10px;
+}
+
+.bp-header {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
 }
 
-#respiratory-rate, #temperature, #heart-bpm {
+.bp-header strong {
+    font-weight: bold;
+    font-size: 16px;
+    color: #072635;
+}
+
+.last-6-months {
+    font-size: 14px;
+    color: #072635;
+}
+
+.bp-chart-and-legend {
+    display: flex;
+    gap: 20px;
+}
+
+.bp-chart-and-legend canvas {
+    max-width: 450px;
+    max-height: 200px;
+}
+
+.bp-legend h2 {
+    margin: 4px 0;
+    font-size: 1.6rem;
+}
+
+.bp-legend hr {
+    border: none;
+    border-top: 1px solid #E0E0E0;
+    margin: 10px 0;
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.legend-dot.systolic  { background-color: #C26EB4; }
+.legend-dot.diastolic { background-color: #7E6CAB; }
+
+.systolic strong{
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
+}
+
+.systolic h2{
+    font-weight: bold;
+    font-size: 22px;
+    color: #072635;
+}
+
+.systolic small{
+    font-size: 14px;
+    color: #072635;
+}
+
+.diastolic strong{
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
+}
+
+.diastolic h2{
+    font-weight: bold;
+    font-size: 22px;
+    color: #072635;
+}
+
+.diastolic small {
+    font-size: 14px;
+    color: #072635;
+}
+
+.resp-temp-heart-rate {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+}
+
+#respiratory-rate, #temperature, #heart-rate {
     border-radius: 8px;
-    padding: 10px;
-    width: 150px;
-    height: 150px;
+    padding: 20px;
+    width: 200px;
 }
 
+/* respiratory-rate */
 #respiratory-rate {
     border: 1px solid #E0F3FA;
     background-color: #E0F3FA;
 }
 
+#respiratory-rate span {
+    font-size: 16px;
+    color: #072635;
+}
+
+#respiratory-rate strong {
+    font-weight: bolder;
+    font-size: 25px;
+    color: #072635;
+}
+
+#respiratory-rate small {
+    font-size: 14px;
+    color: #072635;
+}
+
+/* temperature */
 #temperature {
     border: 1px solid #FFE6E9;
     background-color: #FFE6E9;
 }
 
-#heart-bpm {
+#temperature span {
+    font-size: 16px;
+    color: #072635;
+}
+
+#temperature strong {
+    font-weight: bolder;
+    font-size: 25px;
+    color: #072635;
+}
+
+#temperature small {
+    font-size: 14px;
+    color: #072635;
+}
+
+/* heart-rate */
+#heart-rate {
     border: 1px solid #FFE6F1;
     background-color: #FFE6F1;
+}
+
+#heart-rate span {
+    font-size: 16px;
+    color: #072635;
+}
+
+#heart-rate strong {
+    font-weight: bolder;
+    font-size: 25px;
+    color: #072635;
+}
+
+#heart-rate small {
+    font-size: 14px;
+    color: #072635;
 }
 
 .diagnostic-list {
@@ -127,26 +295,40 @@ body {
     padding: 10px;
 }
 
-.diagnostic-list-header {
+.diagnostic-list strong {
     padding-left: 20px;
 }
 
 table {
     width: 100%;
     padding: 20px 10px;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
 thead tr th {
     background-color: #F6F7F8;
     padding: 10px;
-    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
 }
+
+thead tr th:nth-child(2) { margin-left: -100px; }
+
+thead tr th:first-child { border-radius: 20px 0 0 20px; }
+thead tr th:last-child  { border-radius: 0 20px 20px 0; }
 
 tbody tr td {
     padding: 10px;
     border-bottom: 1px solid #E0E0E0;
+    font-size: 14px;
+    color: #072635;
 }
 
+tbody tr:last-child td { border-bottom: none; }
+
+/* JESSICA TAYLOR */
 .patient-info-section {
     background-color: #FFFFFF;
     padding-top: 20px;
@@ -185,6 +367,17 @@ tbody tr td {
     height: 35px;
 }
 
+.jessica-info-title {
+    font-size: 14px;
+    color: #707070;
+}
+
+.jessica-info {
+    font-weight: bold;
+    font-size: 14px;
+    color: #072635;
+}
+
 button {
     background-color: #01F0D0;
     color: #072635;
@@ -210,4 +403,9 @@ button {
     display: flex;
     align-items: center;
     padding: 10px;
+}
+
+.lab-results > :first-child {
+    font-size: 14px;
+    color: #072635;
 }

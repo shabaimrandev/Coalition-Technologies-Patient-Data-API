@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coalition Technologies Patient Data</title>
+    <title>Coalition Technologies Patient Data API</title>
 
     <link rel="stylesheet" href="style.css">
 
     <script src="script.js" defer></script>
+
+    <!-- Import Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <div class="header">
@@ -69,8 +72,8 @@
                 </div>
 
                 <div>
-                    <strong>Dr. Jose Simmions</strong><br>
-                    <span style="color: #707070;">General Practioner</span>
+                    <strong class="doctor-name">Dr. Jose Simmions</strong><br>
+                    <span class="doctor-position">General Practioner</span>
                 </div>
 
                 <div>
@@ -87,11 +90,10 @@
     <br>
 
     <div class="content">
-        <!-- Side Bar -->
         <div class="side-bar">
             <div class="patients-header">
                 <div>
-                    <strong>Patients</strong>
+                    <strong class="card-title">Patients</strong>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -105,8 +107,8 @@
                 </div>
                 
                 <div>
-                    <strong>Emily Williams</strong><br>
-                    <span style="color: #707070;">Female, 18</span>
+                    <strong class="patients-name">Emily Williams</strong><br>
+                    <span class="patients-info">Female, 18</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -120,8 +122,8 @@
                 </div>
 
                 <div>
-                    <strong>Ryan Johnson</strong><br>
-                    <span style="color: #707070;">Male, 45</span>
+                    <strong class="patients-name">Ryan Johnson</strong><br>
+                    <span class="patients-info">Male, 45</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -135,8 +137,8 @@
                 </div>
 
                 <div>
-                    <strong>Brandon Mitchell</strong><br>
-                    <span style="color: #707070;">Male, 36</span>
+                    <strong class="patients-name">Brandon Mitchell</strong><br>
+                    <span class="patients-info">Male, 36</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -150,8 +152,8 @@
                 </div>
 
                 <div>
-                    <strong>Jessica Taylor</strong><br>
-                    <span style="color: #707070;">Female, 28</span>
+                    <strong class="patients-name">Jessica Taylor</strong><br>
+                    <span class="patients-info">Female, 28</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -165,8 +167,8 @@
                 </div>
 
                 <div>
-                    <strong>Samantha Johnson</strong><br>
-                    <span style="color: #707070;">Female, 56</span>
+                    <strong class="patients-name">Samantha Johnson</strong><br>
+                    <span class="patients-info">Female, 56</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -180,8 +182,8 @@
                 </div>
 
                 <div>
-                    <strong>Ashley Martinez</strong><br>
-                    <span style="color: #707070;">Female, 54</span>
+                    <strong class="patients-name">Ashley Martinez</strong><br>
+                    <span class="patients-info">Female, 54</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -195,8 +197,8 @@
                 </div>
 
                 <div>
-                    <strong>Olivia Brown</strong><br>
-                    <span style="color: #707070;">Female, 32</span>
+                    <strong class="patients-name">Olivia Brown</strong><br>
+                    <span class="patients-info">Female, 32</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -210,8 +212,8 @@
                 </div>
 
                 <div>
-                    <strong>Tyler Davis</strong><br>
-                    <span style="color: #707070;">Male, 19</span>
+                    <strong class="patients-name">Tyler Davis</strong><br>
+                    <span class="patients-info">Male, 19</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -225,8 +227,8 @@
                 </div>
 
                 <div>
-                    <strong>Kevin Anderson</strong><br>
-                    <span style="color: #707070;">Male, 30</span>
+                    <strong class="patients-name">Kevin Anderson</strong><br>
+                    <span class="patients-info">Male, 30</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -240,8 +242,8 @@
                 </div>
 
                 <div>
-                    <strong>Dylan Thompson</strong><br>
-                    <span style="color: #707070;">Male, 36</span>
+                    <strong class="patients-name">Dylan Thompson</strong><br>
+                    <span class="patients-info">Male, 36</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -255,8 +257,8 @@
                 </div>
 
                 <div>
-                    <strong>Nathan Evans</strong><br>
-                    <span style="color: #707070;">Male, 58</span>
+                    <strong class="patients-name">Nathan Evans</strong><br>
+                    <span class="patients-info">Male, 58</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -270,8 +272,8 @@
                 </div>
 
                 <div>
-                    <strong>Mike Nolan</strong><br>
-                    <span style="color: #707070;">Male, 31</span>
+                    <strong class="patients-name">Mike Nolan</strong><br>
+                    <span class="patients-info">Male, 31</span>
                 </div>
 
                 <div style="margin-left: auto;">
@@ -280,12 +282,10 @@
             </div>
         </div>
 
-        <!-- Main Content -->
         <div id="main-content-container">
             Loading...
         </div>
 
-        <!-- Patient Info -->
         <div id="patient-info-container">
             Loading...
         </div>

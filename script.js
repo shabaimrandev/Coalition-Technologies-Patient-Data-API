@@ -17,37 +17,70 @@ function formatDate(dateStr) {
 }
 
 function renderMainContent(patient) {
+    const last6Months = patient.diagnosis_history.slice(0, 6).reverse();
+    const latest = patient.diagnosis_history[0];
+
 	const container = document.getElementById('main-content-container');
 	container.innerHTML = `
-		<!-- Patient Info -->
 		<div class="main-content">
 			<div class="diagnosis-history">
-				<div class="main-content-header">
-					<strong>Diagnosis History</strong>
+				<div>
+					<strong class="card-title">Diagnosis History</strong>
 				</div>
 
-				<div class="main-content-body">
+				<div class="blood-pressure-section">
+					<div class="bp-header">
+                        <strong>Blood Pressure</strong>
+                        <div class="last-6-months">
+							<span>Last 6 months</span>
+							<img src="images/icons/expand_more_FILL0_wght300_GRAD0_opsz24.svg">
+						</div>
+                    </div>
+
+                    <div class="bp-chart-and-legend">
+                        <canvas id="bloodPressureChart"></canvas>
+
+                        <div class="bp-legend">
+                            <div class="systolic">
+                                <span class="legend-dot systolic"></span>
+                                <strong>Systolic</strong><br>
+                                <h2>${latest.blood_pressure.systolic.value}</h2>
+								<img src="images/ArrowUp.svg">
+                                <small>${latest.blood_pressure.systolic.levels}</small>
+                            </div>
+                            <hr>
+                            <div class="diastolic">
+                                <span class="legend-dot diastolic"></span>
+                                <strong>Diastolic</strong><br>
+                                <h2>${latest.blood_pressure.diastolic.value}</h2>
+								<img src="images/ArrowDown.svg">
+                                <small>${latest.blood_pressure.diastolic.levels}</small>
+                            </div>
+                        </div>
+                    </div>
+				</div>
+
+				<div class="resp-temp-heart-rate">
 					<div id="respiratory-rate">
 						<img src="images/respiratory rate.svg" alt="Respiratory Rate Icon" width="84" height="84"><br>
 						<span>Respiratory Rate</span><br>
-						<strong>20 bpm</strong><br>
-						<small>Normal</small>
+						<strong>${latest.respiratory_rate.value} bpm</strong><br>
+						<small>${latest.respiratory_rate.levels}</small>
 					</div>
 
 					<div id="temperature">
 						<img src="images/temperature.svg" alt="Temperature Icon" width="84" height="84"><br>
 						<span>Temperature</span><br>
-						<strong>98.6 °F</strong><br>
-						<small>Normal</small>
+						<strong>${latest.temperature.value} °F</strong><br>
+						<small>${latest.temperature.levels}</small>
 					</div>
 
-					<div id="heart-bpm">
+					<div id="heart-rate">
 						<img src="images/HeartBPM.svg" alt="Heart BPM Icon" width="84" height="84"><br>
 						<span>Heart Rate</span><br>
-						<strong>78 bpm</strong><br>
-
+						<strong>${latest.heart_rate.value} bpm</strong><br>
 						<img src="images/ArrowDown.svg">
-						<small>Lower than average</small>
+						<small>${latest.heart_rate.levels}</small>
 					</div>
 				</div>
 			</div>
@@ -55,9 +88,7 @@ function renderMainContent(patient) {
 			<br>
 
 			<div class="diagnostic-list">
-				<div class="diagnostic-list-header">
-					<strong>Diagnostic List</strong>
-				</div>
+				<strong class="card-title">Diagnostic List</strong>
 
 				<table>
 					<thead>
@@ -81,6 +112,57 @@ function renderMainContent(patient) {
 			</div>
 		</div>
 	`;
+
+	renderChart(last6Months);
+}
+
+function renderChart(last6Months) {
+    const labels = last6Months.map(d => `${d.month.slice(0, 3)}, ${d.year}`);
+    const systolic = last6Months.map(d => d.blood_pressure.systolic.value);
+    const diastolic = last6Months.map(d => d.blood_pressure.diastolic.value);
+
+    new Chart(document.getElementById('bloodPressureChart'), {
+        type: 'line',
+        data: {
+            labels,
+            datasets: [
+                {
+                    label: 'Systolic',
+                    data: systolic,
+                    borderColor: '#C26EB4',
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: '#C26EB4',
+                    pointRadius: 5,
+                    tension: 0.4
+                },
+                {
+                    label: 'Diastolic',
+                    data: diastolic,
+                    borderColor: '#7E6CAB',
+                    backgroundColor: 'transparent',
+                    pointBackgroundColor: '#7E6CAB',
+                    pointRadius: 5,
+                    tension: 0.4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    min: 60,
+                    max: 180,
+                    grid: { color: '#f0f0f0' }
+                },
+                x: {
+                    grid: { display: false }
+                }
+            }
+        }
+    });
 }
 
 function renderPatientInfo(patient) {
@@ -89,7 +171,7 @@ function renderPatientInfo(patient) {
 		<div class="patient-info-section">
 			<div class="patient-name-and-avatar">
 				<img src="${patient.profile_picture}" alt="Patient Profile Picture" width="120" height="120"><br>
-				<strong>${patient.name}</strong>
+				<strong class="card-title">${patient.name}</strong>
 			</div>
 
 			<div class="patient-avartar-and-info">
@@ -98,8 +180,8 @@ function renderPatientInfo(patient) {
 				</div>
 
 				<div>
-					<strong style="color: #707070;">Date of Birth</strong><br>
-					<span>${formatDate(patient.date_of_birth)}</span>
+					<strong class="jessica-info-title">Date of Birth</strong><br>
+					<span class="jessica-info">${formatDate(patient.date_of_birth)}</span>
 				</div>
 			</div>
 
@@ -109,8 +191,8 @@ function renderPatientInfo(patient) {
 				</div>
 
 				<div>
-					<strong style="color: #707070;">Gender</strong><br>
-					<span>${patient.gender}</span>
+					<strong class="jessica-info-title">Gender</strong><br>
+					<span class="jessica-info">${patient.gender}</span>
 				</div>
 			</div>
 
@@ -120,8 +202,8 @@ function renderPatientInfo(patient) {
 				</div>
 
 				<div>
-					<strong style="color: #707070;">Contact Info.</strong><br>
-					<span>${patient.phone_number}</span>
+					<strong class="jessica-info-title">Contact Info.</strong><br>
+					<span class="jessica-info">${patient.phone_number}</span>
 				</div>
 			</div>
 
@@ -131,8 +213,8 @@ function renderPatientInfo(patient) {
 				</div>
 
 				<div>
-					<strong style="color: #707070;">Emergency Contacts</strong><br>
-					<span>${patient.emergency_contact}</span>
+					<strong class="jessica-info-title">Emergency Contacts</strong><br>
+					<span class="jessica-info">${patient.emergency_contact}</span>
 				</div>
 			</div>
 
@@ -142,8 +224,8 @@ function renderPatientInfo(patient) {
 				</div>
 
 				<div>
-					<strong style="color: #707070;">Insurance Provider</strong><br>
-					<span>${patient.insurance_type}</span>
+					<strong class="jessica-info-title">Insurance Provider</strong><br>
+					<span class="jessica-info">${patient.insurance_type}</span>
 				</div>
 			</div>
 
@@ -152,7 +234,7 @@ function renderPatientInfo(patient) {
 
 		<div class="patient-extra-info">
 			<div>
-				<strong>Lab Results</strong>
+				<strong class="card-title">Lab Results</strong>
 			</div>
 
 			${patient.lab_results.map(result => `
