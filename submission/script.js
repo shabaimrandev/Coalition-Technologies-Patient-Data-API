@@ -1,8 +1,15 @@
 const API_URL = 'https://fedskillstest.coalitiontechnologies.workers.dev';
-const USERNAME = prompt('Please enter your username: ');
-const PASSWORD = prompt('Please enter your password');
+const CACHE_KEY = 'patient_data';
+const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes
 
 function getAuthHeaders() {
+	const USERNAME = prompt('Please enter your username: ');
+	const PASSWORD = prompt('Please enter your password: ');
+
+	if (!USERNAME || !PASSWORD) {
+        throw new Error('Username and password are required.');
+    }
+	
 	const auth = btoa(`${USERNAME}:${PASSWORD}`);
 	return new Headers({ 'Authorization': `Basic ${auth}` });
 }
@@ -175,7 +182,7 @@ function renderPatientInfo(patient) {
 			</div>
 
 			<div class="patient-avartar-and-info">
-				<div class="patient-icon">
+				<div class="patient-icon calendar-icon">
 					<img src="images/calendar_today_FILL0_wght300_GRAD0_opsz24.svg" alt="Schedule Icon">
 				</div>
 
@@ -253,6 +260,19 @@ function renderPatientInfo(patient) {
 
 async function fetchPatient() {
 	try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+            const { data, timestamp } = JSON.parse(cached);
+
+            if (Date.now() - timestamp < CACHE_DURATION) {
+                const patient = data.find(p => p.name === 'Jessica Taylor');
+                renderMainContent(patient);
+                renderPatientInfo(patient);
+
+                return;
+            }
+        }
+
 		const response = await fetch(API_URL, {
 			method: 'GET',
 			headers: getAuthHeaders()
@@ -261,6 +281,7 @@ async function fetchPatient() {
 		if (response.status === 401) {
 			const message = "Access Denied: Incorrect username or password.";
 			alert(message);
+			localStorage.removeItem(CACHE_KEY);
 
 			const container1 = document.getElementById('main-content-container');
 			const container2 = document.getElementById('patient-info-container');
@@ -274,8 +295,13 @@ async function fetchPatient() {
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
 		const data = await response.json();
+
+		localStorage.setItem(CACHE_KEY, JSON.stringify({
+            data,
+            timestamp: Date.now()
+        }));
+
 		const patient = data.find(p => p.name === 'Jessica Taylor');
-		
 		renderMainContent(patient);
 		renderPatientInfo(patient);
 

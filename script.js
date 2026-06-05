@@ -182,7 +182,7 @@ function renderPatientInfo(patient) {
 			</div>
 
 			<div class="patient-avartar-and-info">
-				<div class="patient-icon">
+				<div class="patient-icon calendar-icon">
 					<img src="images/calendar_today_FILL0_wght300_GRAD0_opsz24.svg" alt="Schedule Icon">
 				</div>
 

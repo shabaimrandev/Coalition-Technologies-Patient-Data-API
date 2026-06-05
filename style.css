@@ -367,6 +367,11 @@ tbody tr:last-child td { border-bottom: none; }
     height: 35px;
 }
 
+.calendar-icon img {
+    width: 22px;
+    height: 22px;
+}
+
 .jessica-info-title {
     font-size: 14px;
     color: #707070;
