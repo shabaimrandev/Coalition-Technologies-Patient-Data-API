@@ -1,6 +1,6 @@
 const API_URL = 'https://fedskillstest.coalitiontechnologies.workers.dev';
-const USERNAME = 'coalition';
-const PASSWORD = 'skills-test';
+const USERNAME = prompt('Please enter your username: ');
+const PASSWORD = prompt('Please enter your password');
 
 function getAuthHeaders() {
 	const auth = btoa(`${USERNAME}:${PASSWORD}`);
@@ -258,6 +258,19 @@ async function fetchPatient() {
 			headers: getAuthHeaders()
 		});
 
+		if (response.status === 401) {
+			const message = "Access Denied: Incorrect username or password.";
+			alert(message);
+
+			const container1 = document.getElementById('main-content-container');
+			const container2 = document.getElementById('patient-info-container');
+			
+			container1.innerHTML = `<p style="color:red">${message}</p>`;
+			container2.innerHTML = `<p style="color:red">${message}</p>`;
+
+			return;
+		}
+
 		if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
 		const data = await response.json();
@@ -268,9 +281,12 @@ async function fetchPatient() {
 
 	} catch (error) {
 		console.error('Error:', error);
+
+		const container1 = document.getElementById('main-content-container');
+		const container2 = document.getElementById('patient-info-container');
 		
-		const container = document.getElementById('patient-container');
-		container.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
+		container1.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
+		container2.innerHTML = `<p style="color:red">Error: ${error.message}</p>`;
 	}
 }
 

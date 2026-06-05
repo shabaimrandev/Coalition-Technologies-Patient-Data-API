@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coalition Technologies Patient Data API</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js" defer></script>
+
+    <!-- Import Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="images/TestLogo.svg" alt="Coalition Technologies Logo">
+        </div>
+
+        <div class="nav">
+            <div class="overview">
+                <div>
+                    <img src="images/home_FILL0_wght300_GRAD0_opsz24.svg" alt="Home Icon">
+                </div>
+                <div>
+                    <span>Overview</span>
+                </div>
+            </div>
+
+            <div class="patients active">
+                <div>
+                    <img src="images/group_FILL0_wght300_GRAD0_opsz24.svg" alt="Patients Icon">
+                </div>
+                <div>
+                    <span>Patients</span>
+                </div>
+            </div>
+
+            <div class="schedule">
+                <div>
+                    <img src="images/calendar_today_FILL0_wght300_GRAD0_opsz24.svg" alt="Schedule Icon">
+                </div>
+                <div>
+                    <span>Schedule</span>
+                </div>
+            </div>
+            
+            <div class="messages">
+                <div>
+                    <img src="images/chat_bubble_FILL0_wght300_GRAD0_opsz24.svg" alt="Message Icon">
+                </div>
+                <div>
+                    <span>Message</span>
+                </div>
+            </div>
+
+            <div class="transactions">
+                <div>
+                    <img src="images/credit_card_FILL0_wght300_GRAD0_opsz24.svg" alt="Transactions Icon">
+                </div>
+                <div>
+                    <span>Transactions</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="doctor-profile">
+            <div class="doctor-info">
+                <div>
+                    <img src="images/doctor/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc/senior-woman-doctor-and-portrait-smile-for-health-2023-11-27-05-18-16-utc.png" alt="Profile Picture" width="32" height="32">
+                </div>
+
+                <div>
+                    <strong class="doctor-name">Dr. Jose Simmions</strong><br>
+                    <span class="doctor-position">General Practioner</span>
+                </div>
+
+                <div>
+                    <img src="images/settings_FILL0_wght300_GRAD0_opsz24.svg" alt="Settings Icon" width="24" height="24">
+                </div>
+
+                <div>
+                    <img src="images/more_vert_FILL0_wght300_GRAD0_opsz24.svg" alt="More Options Icon" width="24" height="24">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br>
+
+    <div class="content">
+        <div class="side-bar">
+            <div class="patients-header">
+                <div>
+                    <strong class="card-title">Patients</strong>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/search_FILL0_wght300_GRAD0_opsz24.svg" alt="Search Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 8/Layer 8.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+                
+                <div>
+                    <strong class="patients-name">Emily Williams</strong><br>
+                    <span class="patients-info">Female, 18</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 1/Layer 1.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Ryan Johnson</strong><br>
+                    <span class="patients-info">Male, 45</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 3/Layer 3.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Brandon Mitchell</strong><br>
+                    <span class="patients-info">Male, 36</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 2/Layer 2.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Jessica Taylor</strong><br>
+                    <span class="patients-info">Female, 28</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 6/Layer 6.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Samantha Johnson</strong><br>
+                    <span class="patients-info">Female, 56</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 12/Layer 12.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Ashley Martinez</strong><br>
+                    <span class="patients-info">Female, 54</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 10/Layer 10.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Olivia Brown</strong><br>
+                    <span class="patients-info">Female, 32</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 9/Layer 9.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Tyler Davis</strong><br>
+                    <span class="patients-info">Male, 19</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 4/Layer 4.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Kevin Anderson</strong><br>
+                    <span class="patients-info">Male, 30</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 5/Layer 5.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Dylan Thompson</strong><br>
+                    <span class="patients-info">Male, 36</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/Layer 7/Layer 7.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Nathan Evans</strong><br>
+                    <span class="patients-info">Male, 58</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+
+            <div class="patient-info">
+                <div>
+                    <img src="images/patients/pexels-photo-1222271/pexels-photo-1222271.png" alt="Patient Profile Picture" width="34" height="34">
+                </div>
+
+                <div>
+                    <strong class="patients-name">Mike Nolan</strong><br>
+                    <span class="patients-info">Male, 31</span>
+                </div>
+
+                <div style="margin-left: auto;">
+                    <img src="images/more_horiz_FILL0_wght300_GRAD0_opsz24.svg" alt="More Icon" width="20" height="20">
+                </div>
+            </div>
+        </div>
+
+        <div id="main-content-container">
+            Loading...
+        </div>
+
+        <div id="patient-info-container">
+            Loading...
+        </div>
+    </div>
+</body>
+</html>
